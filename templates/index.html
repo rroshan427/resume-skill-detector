@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Roshan AI Resume Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .chatbot-container {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            color: #000;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .title h1 {
+            font-size: 18px;
+        }
+
+        .title p {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        /* Chat Box */
+        .chat-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .bot-message {
+            background: #1e90ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .user-message {
+            background: #2ecc71;
+            padding: 10px;
+            border-radius: 8px;
+            margin-left: auto;
+            width: fit-content;
+        }
+
+        /* Upload Section */
+        form {
+            text-align: center;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            background: #fff;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #00d4ff;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00b5d6;
+        }
+
+        /* Result */
+        .result {
+            margin-top: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .result h3 {
+            font-size: 14px;
+            color: #00ffcc;
+            margin-bottom: 5px;
+        }
+
+        .result p {
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chatbot-container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">R</div>
+        <div class="title">
+            <h1>Roshan AI Resume Analyzer</h1>
+            <p>Smart Resume Screening Chatbot</p>
+        </div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat-box">
+        <div class="bot-message">
+            Hello! 👋 Upload your resume to analyze skills and recommend job roles.
+        </div>
+
+        {% if result %}
+        <div class="user-message">
+            Resume Uploaded
+        </div>
+
+        <div class="bot-message">
+            Analysis completed successfully.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="resume" accept=".pdf" required>
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    <!-- Result -->
+    {% if result %}
+    <div class="result">
+        <h3>Recommended Job Role</h3>
+        <p>{{ result.role }}</p>
+
+        <h3>Skills Identified</h3>
+        <p>{{ result.skills }}</p>
+    </div>
+    {% endif %}
+
+    <footer>
+        © 2026 Roshan | AI Resume Analyzer
+    </footer>
+
+</div>
+
+</body>
+</html>
